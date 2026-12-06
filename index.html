@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Made For Destin 🎁</title>
+    <meta name="description" content="A special interactive birthday gift made with love for Destin.">
+
+    <!-- Favicon & App Icons -->
+    <link rel="icon" href="image/logo.png" type="image/png">
+    <link rel="apple-touch-icon" href="image/logo.png">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Made For Destin 🎁">
+    <meta property="og:description" content="A special interactive birthday gift made with love for Destin.">
+    <meta property="og:image" content="image/logo.png">
+    <meta property="og:type" content="website">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Made For Destin 🎁">
+    <meta name="twitter:description" content="A special interactive birthday gift made with love for Destin.">
+    <meta name="twitter:image" content="image/theend.jpg">
+
+    <!-- Fonts & Styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Pacifico&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body>
+    <!-- Initial Loading Screen -->
+    <div id="loadingOverlay" role="status" aria-live="polite">
+        <div class="loading-content">
+            <div class="loading-spinner" aria-hidden="true"></div>
+            <h1 class="loading-title">Preparing something special...</h1>
+            <p class="loading-subtitle">Good things take time.</p>
+        </div>
+    </div>
+
+    <!-- Tap-to-Start Overlay (shown only if browser blocks unmuted autoplay) -->
+    <div id="autoplayGate" class="autoplay-gate" role="dialog" aria-modal="true" aria-label="Open birthday surprise for Destin" hidden>
+        <div class="gate-card">
+            <div class="gate-icon" aria-hidden="true">🎁</div>
+            <h2 class="gate-title">Made For Destin</h2>
+            <p class="gate-subtitle">Tap anywhere to open your birthday surprise</p>
+            <button type="button" class="gate-btn" id="startGiftBtn">▶ Open with Music</button>
+        </div>
+    </div>
+
+    <!-- Intro Visual Canvases -->
+    <canvas id="matrix-rain" aria-hidden="true"></canvas>
+    <canvas class="canvas" aria-hidden="true"></canvas>
+
+    <main class="overlay" aria-label="Birthday greeting experience for Destin">
+        <div class="stars-container" id="starsContainer" aria-hidden="true"></div>
+
+        <img
+            id="gift-image"
+            src="image/happy3.gif"
+            alt="Birthday gift celebration animation"
+            style="display: none;"
+        >
+
+        <section class="content-display" id="contentDisplay" aria-live="polite" aria-label="Birthday message">
+            <p id="contentText"></p>
+        </section>
+
+        <div class="firework-container" id="fireworkContainer" aria-hidden="true"></div>
+
+        <section class="book-stage" id="bookStage" aria-label="Interactive birthday photo book">
+            <div class="book-container">
+                <div class="book is-closed" id="book"></div>
+            </div>
+            <div class="book-controls" id="bookControls">
+                <button type="button" class="book-nav-btn" id="prevPageBtn" aria-label="Previous page" disabled>‹</button>
+                <span class="book-hint" id="bookHint">Tap cover to open</span>
+                <button type="button" class="book-nav-btn" id="nextPageBtn" aria-label="Next page">›</button>
+            </div>
+        </section>
+
+        <div class="top-controls">
+            <button
+                type="button"
+                class="replay-control"
+                id="replayControl"
+                title="Replay Experience"
+                aria-label="Replay birthday experience"
+                style="display: none;"
+            >
+                ↻ Replay
+            </button>
+
+            <button
+                type="button"
+                class="music-control"
+                id="musicControl"
+                title="Play Music"
+                aria-label="Play background music"
+                aria-pressed="false"
+            >
+                ▶
+            </button>
+        </div>
+
+        <audio id="birthdayAudio" autoplay preload="auto" loop>
+            Your browser does not support the audio element.
+        </audio>
+    </main>
+
+    <!-- Photo Lightbox Modal for Heart Mosaic -->
+    <div id="photoLightbox" class="photo-lightbox" role="dialog" aria-modal="true" aria-label="Photo preview" hidden>
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo preview">×</button>
+        <img id="lightboxImage" src="" alt="Expanded photo preview">
+    </div>
+
+    <script src="jscp/settings.js"></script>
+    <script src="jscp/ui.js"></script>
+</body>
+
+</html>
